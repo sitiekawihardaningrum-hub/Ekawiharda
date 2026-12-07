@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siti Eka Wihardaningrum — Personal Portfolio</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-primary: #F9F6F2;
+      --bg-secondary: #F1EBE3;
+      --brunette-dark: #261710;
+      --brunette-main: #4A3222;
+      --brunette-accent: #8C6239;
+      --text-muted: #6E5A4F;
+      --border-subtle: #DFD5C9;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--brunette-dark);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(249, 246, 242, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--brunette-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--brunette-accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--brunette-main);
+    }
+
+    .nav-links a:hover {
+      color: var(--brunette-accent);
+    }
+
+    .hero {
+      padding: 110px 0 90px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--brunette-accent);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      line-height: 1.15;
+      color: var(--brunette-dark);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--brunette-accent);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 36px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--brunette-main);
+      color: #F9F6F2;
+      padding: 14px 30px;
+      border-radius: 4px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brunette-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--brunette-main);
+      color: var(--brunette-main);
+      padding: 14px 30px;
+      border-radius: 4px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-secondary);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .photo-card {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background-color: var(--brunette-main);
+      border-radius: 160px 160px 12px 12px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 24px 48px rgba(38, 23, 16, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #E8DFD5;
+      text-align: center;
+      padding: 24px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    section {
+      padding: 88px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+    }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+      color: var(--brunette-dark);
+      margin-top: 6px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .skill-tag {
+      background-color: var(--bg-secondary);
+      color: var(--brunette-main);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 32px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(74, 50, 34, 0.08);
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brunette-accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: var(--brunette-dark);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .card-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--brunette-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-link:hover {
+      color: var(--brunette-accent);
+    }
+
+    .contact-box {
+      background-color: var(--brunette-dark);
+      color: #F9F6F2;
+      border-radius: 12px;
+      padding: 64px 48px;
+      text-align: center;
+    }
+
+    .contact-box .eyebrow {
+      color: #D2B496;
+    }
+
+    .contact-box h2 {
+      font-size: 2.3rem;
+      margin-bottom: 16px;
+      color: #FFFFFF;
+    }
+
+    .contact-box p {
+      color: #D7CCC2;
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+
+    .btn-light {
+      background-color: #F9F6F2;
+      color: var(--brunette-dark);
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-block;
+    }
+
+    .btn-light:hover {
+      background-color: #E6DDD3;
+    }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 16px;
+      font-weight: 500;
+      color: var(--brunette-main);
+    }
+
+    .social-links a:hover {
+      color: var(--brunette-accent);
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 64px 0;
+        gap: 40px;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .contact-box {
+        padding: 44px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="logo">Siti Eka<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#karya">Karya & Proyek</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="border-top: none;">
+      <div>
+        <span class="eyebrow">Personal Portfolio</span>
+        <h1>Membangun karya dengan estetika, <em>ketelitian</em>, dan makna.</h1>
+        <p>
+          Halo, saya <strong>Siti Eka Wihardaningrum</strong>. Selamat datang di ruang digital pribadi saya—tempat berbagi perjalanan profesional, tulisan, serta berbagai proyek pilihan.
+        </p>
+        <div class="btn-group">
+          <a href="#karya" class="btn-primary">Lihat Karya</a>
+          <a href="#kontak" class="btn-outline">Hubungi Saya</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="photo-card">
+          <div>
+            <p class="font-serif" style="font-size: 1.4rem; margin-bottom: 8px;">SEW</p>
+            <p style="font-size: 0.85rem; opacity: 0.8;">Unggah foto profil Anda di repository lalu ganti bagian ini</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang">
+      <div class="section-header">
+        <span class="eyebrow">Profil Singkat</span>
+        <h2>Tentang Saya</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Tuliskan deskripsi singkat mengenai latar belakang pendidikan, profesi, atau minat utama Anda di sini. Gaya bahasa yang hangat dan profesional akan memberikan kesan pertama yang kuat bagi pengunjung.
+          </p>
+          <p>
+            Anda juga dapat mencantumkan nilai-nilai yang Anda pegang dalam bekerja maupun pencapaian yang paling membanggakan.
+          </p>
+        </div>
+        <div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 12px;">Keahlian & Minat</h3>
+          <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">
+            Beberapa bidang yang sedang saya tekuni saat ini:
+          </p>
+          <div class="skills-list">
+            <span class="skill-tag">Manajemen Proyek</span>
+            <span class="skill-tag">Riset & Analisis</span>
+            <span class="skill-tag">Penulisan Kreatif</span>
+            <span class="skill-tag">Komunikasi Strategis</span>
+            <span class="skill-tag">Desain Presentasi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="karya">
+      <div class="section-header">
+        <span class="eyebrow">Portofolio</span>
+        <h2>Karya & Proyek Pilihan</h2>
+      </div>
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-meta">Proyek 01 • 2026</div>
+          <h3>Judul Proyek Pertama</h3>
+          <p>
+            Ringkasan singkat mengenai latar belakang proyek, peran Anda di dalamnya, dan hasil akhir yang berhasil dicapai.
+          </p>
+          <a href="#" class="card-link">Pelajari selengkapnya →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">Publikasi • 2025</div>
+          <h3>Artikel atau Riset Pilihan</h3>
+          <p>
+            Deskripsi singkat tentang tulisan, jurnal, atau studi kasus yang pernah Anda susun dan publikasikan.
+          </p>
+          <a href="#" class="card-link">Baca tulisan →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">Inisiatif • 2025</div>
+          <h3>Kolaborasi & Komunitas</h3>
+          <p>
+            Ceritakan keterlibatan Anda dalam program komunitas, kepanitiaan, atau kolaborasi lintas bidang.
+          </p>
+          <a href="#" class="card-link">Lihat detail →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="kontak" style="border-top: none; padding-top: 20px;">
+      <div class="contact-box">
+        <span class="eyebrow">Mari Terhubung</span>
+        <h2>Tertarik untuk berdiskusi atau berkolaborasi?</h2>
+        <p>
+          Jangan ragu untuk menyapa melalui email atau terhubung melalui jejaring profesional di bawah ini.
+        </p>
+        <a href="mailto:emailanda@contoh.com" class="btn-light">Kirim Email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="social-links">
+        <a href="https://github.com/sitiekawihardaningrum-hub" target="_blank">GitHub</a>
+        <a href="#" target="_blank">LinkedIn</a>
+        <a href="#" target="_blank">Instagram</a>
+      </div>
+      <p>© 2026 Siti Eka Wihardaningrum. Dibuat dengan penuh ketelitian.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
